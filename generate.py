@@ -19,7 +19,7 @@ LAT, LON = 36.4256, -5.1459
 TZ = "Europe/Madrid"
 W, H = 758, 1024
 S = 2                       # se dibuja al doble y se reduce
-NEGRO, GRIS_OSC, GRIS, GRIS_CLARO, BLANCO = 0, 70, 140, 205, 255
+NEGRO, GRIS_OSC, GRIS, GRIS_CLARO, BLANCO = 0, 70, 140, 170, 255
 AQUI = os.path.dirname(os.path.abspath(__file__))
 FUENTE = os.path.join(AQUI, "fonts", "Jost.ttf")
 DIAS_CORTO = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"]
@@ -200,19 +200,19 @@ def construir(datos):
 
     # ciudad y filete
     texto(d, cx, 120, CIUDAD, 34, 400, GRIS_OSC, ancla="mm", tracking=9)
-    linea(d, cx - 62, 190, cx + 62, 190, g=2, c=220)
+    linea(d, cx - 62, 190, cx + 62, 190, g=2, c=195)
 
     # temperatura enorme y fina, con el circulito de grados
     tam = 290
-    ancho_n = ancho(f"{temp}", tam, 200)
+    ancho_n = ancho(f"{temp}", tam, 300)
     x0 = cx - ancho_n / 2 - 8
-    texto(d, x0, 458, f"{temp}", tam, 200, NEGRO, ancla="ls")
+    texto(d, x0, 458, f"{temp}", tam, 300, NEGRO, ancla="ls")
     circ_borde(d, x0 + ancho_n + 24, 270, 12, 2.5)
 
     # descripcion, sensacion termica y filete
     texto(d, cx, 520, desc.upper(), 27, 400, GRIS_OSC, ancla="mm", tracking=6)
-    texto(d, cx, 560, f"sensación térmica {sens}°", 22, 300, GRIS, ancla="mm", tracking=1)
-    linea(d, cx - 62, 623, cx + 62, 623, g=2, c=220)
+    texto(d, cx, 560, f"sensación térmica {sens}°", 22, 300, NEGRO, ancla="mm", tracking=1)
+    linea(d, cx - 62, 623, cx + 62, 623, g=2, c=195)
 
     # fila de datos: amanecer, atardecer, viento, humedad
     ancho_c = (W - 80) / 4
